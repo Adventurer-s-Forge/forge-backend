@@ -1,3 +1,8 @@
+"""
+This file loads in the environment variables from a .env file using dotenv.  This was done so that different URLs can be used for the REDIS_URL AND CORS_ORIGIN, depending on whether the application is running locally or in the Render hosting environment [7] [8].
+
+There is also logic to fall back to the local environment values if nothing is read from the environment variables.  This is done so the CI/CD pipeline tests still work without needing to push the .env file to the repo [9].
+"""
 import os
 from dotenv import load_dotenv
 
@@ -20,8 +25,3 @@ CORS_ORIGINS: list[str] = [
     for origin in cors_origin_env_var.split(",")
     if origin.strip()
 ]
-# CORS_ORIGINS: list[str] = [
-#     origin.strip()
-#     for origin in os.environ.get("CORS_ORIGINS").split(",")
-#     if origin.strip()
-# ]

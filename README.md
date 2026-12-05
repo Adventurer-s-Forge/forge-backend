@@ -6,6 +6,7 @@ Adventurer's Forge backend: Redis data-access layer, rules engine, FastAPI serve
 
 - Python 3.12 + [uv](https://docs.astral.sh/uv/) (dependency management)
 - Redis 7 (local dev via Docker Compose; seeded reference content + character data)
+  - In the Render hosting environment, Redis is hosted in a separate private service with a persistent disk so data is not lost [5] [6].  
 - Firebase Authentication (ID-token verification only; no service-account credential)
 - Pytest (tests), Ruff (lint)
 
@@ -22,12 +23,12 @@ docker compose up -d
 
 ## Environment
 
-| Variable        | Default                        | Purpose                                                  |
-|-----------------|--------------------------------|----------------------------------------------------------|
-| `REDIS_URL`     | `redis://localhost:6379/0`     | Runtime/seed Redis (production sets this)                |
-| `TEST_REDIS_URL`| `redis://localhost:6379/15`    | Test-only Redis DB (flushed per test)                    |
-| `CORS_ORIGINS`  | `http://localhost:5173`        | Comma-separated browser origins allowed to call the API  |
-| `FIREBASE_PROJECT_ID` | `adv-forge`              | Checked against each token's `aud` and `iss`             |
+| Variable        | Production                   | Local/Default                 | Purpose                                                  |
+|-----------------|------------------------------|-------------------------------|----------------------------------------------------------|
+| `REDIS_URL`     | `redis://forge-redis:6379`   | `redis://localhost:6379/0`    | Runtime/seed Redis (production sets this)                |
+| `TEST_REDIS_URL`| `N/A`                        | `redis://localhost:6379/15`   | Test-only Redis DB (flushed per test)                    |
+| `CORS_ORIGINS`  | `asfd`                       | `http://localhost:5173`       | Comma-separated browser origins allowed to call the API  |
+| `FIREBASE_PROJECT_ID` | `adv-forge`            | `adv-forge`                   | Checked against each token's `aud` and `iss`             |
 
 
 `TEST_REDIS_URL` is never derived from `REDIS_URL`, so the test suite cannot flush dev data.
@@ -35,6 +36,14 @@ docker compose up -d
 `FIREBASE_PROJECT_ID` is **NOT** a secret -- it already ships in the frontend budle as
 `VITE_FIREBASE_PROJECT_ID`. It must match the project and client authenticates against, or
 ever token is rejected with `Invalid audience`.
+
+## URLs to access/connect to the backend
+| Environment    | URL                                           |
+|----------------|-----------------------------------------------|
+| Local/Testing  | `http://localhost:8000/`                      |
+| Production     | `https://forge-backend-1-gic1.onrender.com/`  |
+
+The production instance of the backend is explicitly set to use port 8000 in the Render hosting environment [10] [11] [12].
 
 ## Run
 
@@ -87,8 +96,9 @@ Contract is the OpenAPI schema generated from the FastAPI app (`src/forge_backen
 title "Adventurer's Forge API", version `0.1.0`), pinned by `tests/test_openapi_contract.py`.
 With the server running (`uv run uvicorn forge_backend.main:app`):
 
-- Interactive docs: `http://localhost:8000/docs` (Swagger UI) and `http://localhost:8000/redoc`
-- Raw schema: `http://localhost:8000/openapi.json`
+- Interactive docs (pre-pend the backend's root URL):
+  - Local environment: `/docs` (Swagger UI) and `/redoc`
+- Raw schema: `/openapi.json`
 
 ### Reference content
 
