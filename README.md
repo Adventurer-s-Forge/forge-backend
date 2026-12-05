@@ -20,6 +20,7 @@ uv sync
 # Start local Redis (port 6379) + RedisInsight (port 5540)
 docker compose up -d
 ```
+Also be sure to create a local .env file using the .env.example file and the below environment details as a guide.
 
 ## Environment
 
