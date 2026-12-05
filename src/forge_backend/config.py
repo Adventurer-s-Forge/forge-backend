@@ -4,6 +4,7 @@ This file loads in the environment variables from a .env file using dotenv.  Thi
 There is also logic to fall back to the local environment values if nothing is read from the environment variables.  This is done so the CI/CD pipeline tests still work without needing to push the .env file to the repo [9].
 """
 import os
+
 from dotenv import load_dotenv
 
 load_dotenv()
