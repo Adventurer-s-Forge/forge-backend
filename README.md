@@ -24,12 +24,12 @@ Also be sure to create a local .env file using the .env.example file and the bel
 
 ## Environment
 
-| Variable        | Production                   | Local/Default                 | Purpose                                                  |
-|-----------------|------------------------------|-------------------------------|----------------------------------------------------------|
-| `REDIS_URL`     | `redis://forge-redis:6379`   | `redis://localhost:6379/0`    | Runtime/seed Redis (production sets this)                |
-| `TEST_REDIS_URL`| `N/A`                        | `redis://localhost:6379/15`   | Test-only Redis DB (flushed per test)                    |
-| `CORS_ORIGINS`  | `asfd`                       | `http://localhost:5173`       | Comma-separated browser origins allowed to call the API  |
-| `FIREBASE_PROJECT_ID` | `adv-forge`            | `adv-forge`                   | Checked against each token's `aud` and `iss`             |
+| Variable        | Production                                  | Staging                                       | Local/Default                 | Purpose                                                  |
+|-----------------|---------------------------------------------|-----------------------------------------------|----------------------------------------------------------|
+| `REDIS_URL`     | `redis://forge-redis-production:6379`       | `redis://forge-redis:6379`                    | `redis://localhost:6379/0`    | Runtime/seed Redis (production sets this)                |
+| `TEST_REDIS_URL`| `N/A`                                       | `N/A`                                         | `redis://localhost:6379/15`   | Test-only Redis DB (flushed per test)                    |
+| `CORS_ORIGINS`  | `https://forge-frontend-px97.onrender.com/` | `https://forge-frontend-staging.onrender.com` | `http://localhost:5173`       | Comma-separated browser origins allowed to call the API  |
+| `FIREBASE_PROJECT_ID` | `adv-forge`                           | `adv-forge` | `adv-forge`                   | Checked against each token's `aud` and `iss`             |
 
 
 `TEST_REDIS_URL` is never derived from `REDIS_URL`, so the test suite cannot flush dev data.
@@ -42,6 +42,7 @@ ever token is rejected with `Invalid audience`.
 | Environment    | URL                                           |
 |----------------|-----------------------------------------------|
 | Local/Testing  | `http://localhost:8000/`                      |
+| Staging        | `https://forge-backend-r76k.onrender.com/`    |
 | Production     | `https://forge-backend-1-gic1.onrender.com/`  |
 
 The production instance of the backend is explicitly set to use port 8000 in the Render hosting environment [10] [11] [12].
