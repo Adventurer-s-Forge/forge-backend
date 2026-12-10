@@ -20,6 +20,8 @@ uv sync
 docker compose up -d
 ```
 
+Also be sure to create a local .env file using the .env.example file and the below [Environment](#environment) details as a guide.
+
 ## Environment
 
 | Variable        | Default                        | Purpose                                                  |
